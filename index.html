@@ -280,7 +280,8 @@ function cl(v){return Math.max(-1,Math.min(1,v))}
 function onOri(ev){if(ev.gamma==null||ev.beta==null)return;oriOn=true;if(B0===null){B0=ev.beta;G0=ev.gamma}B0+=(ev.beta-B0)*.003;G0+=(ev.gamma-G0)*.003;TX=cl((ev.gamma-G0)/22);TY=cl((ev.beta-B0)/22)}
 function listenOri(){window.addEventListener("deviceorientation",onOri)}
 if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==="function"){var oriAsk=false,oriDone=false;function askOri(){if(oriDone||oriAsk)return;oriAsk=true;DeviceOrientationEvent.requestPermission().then(function(r){oriAsk=false;if(r==="granted"){oriDone=true;listenOri()}}).catch(function(){oriAsk=false})}
-["click","touchend","pointerup"].forEach(function(n){window.addEventListener(n,askOri,true)})}else listenOri();
+["click","touchend","pointerup"].forEach(function(n){window.addEventListener(n,askOri,true)})}
+listenOri();
 window.addEventListener("devicemotion",function(){},{once:true});
 window.addEventListener("pointermove",function(ev){if(oriOn||ev.pointerType!=="mouse")return;TX=cl((ev.clientX/innerWidth-.5)*2);TY=cl((ev.clientY/innerHeight-.5)*2)});
 var LX=9,LY=9;
